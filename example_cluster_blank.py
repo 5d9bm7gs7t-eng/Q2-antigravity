@@ -30,12 +30,12 @@ print(df.head())
 
 # 2. 標準化：変数のスケールをそろえる -------------------------------------
 # ヒント：スライド P8「なぜ標準化するか」／`StandardScaler`
-Xs = ____.fit_transform(df)   # TODO(1): 標準化
+Xs = StandardScaler().fit_transform(df)   # TODO(1): 標準化
 
 
 # 3. デンドログラム（ウォード法） ----------------------------------------
 # ヒント：スライド P7「ウォード法の考え方」／method 名は英語で
-Z = linkage(Xs, method=____)   # TODO(2): 統合基準
+Z = linkage(Xs, method="ward")   # TODO(2): 統合基準
 
 fig, ax = plt.subplots(figsize=(9, 4.5))
 dendrogram(Z, labels=df.index.astype(str).tolist(),
@@ -55,7 +55,7 @@ print("saved: dendro.png")
 # 4. ウォード法でクラスタリング -------------------------------------------
 # ヒント：スライド P8／教科書の例題と同じ「4グループ」に分ける
 labels = AgglomerativeClustering(
-    n_clusters=____, linkage=____   # TODO(3): グループ数 / 統合基準
+    n_clusters=4, linkage="ward"  # TODO(3): グループ数 / 統合基準
 ).fit_predict(Xs)
 
 print("=== cluster labels (k=4) ===")
@@ -65,9 +65,9 @@ for no, lb in zip(df.index, labels):
 
 # 5. PCA で 2 次元に落として、寄与率を確認 -------------------------------
 # ヒント：スライド P10「PCAの考え方」／P11「寄与率」
-pca = ____()                    # TODO(4): PCA を作る
+pca = PCA()                    # TODO(4): PCA を作る
 Z2 = pca.fit_transform(Xs)      # 標準化データを主成分に変換
-ev = pca.____                   # TODO(5): 各主成分の寄与率
+ev = pca.explained_variance_ratio_                   # TODO(5): 各主成分の寄与率
 cum = ev.cumsum()               # 累積寄与率
 print("=== 寄与率 ===")
 print("each:  ", [f"{r:.1%}" for r in ev])
